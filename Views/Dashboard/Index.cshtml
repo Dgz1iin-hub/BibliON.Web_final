@@ -1,0 +1,167 @@
+﻿@using BibliON.Web.Modelos
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var recomendacoes = ViewBag.Recomendacoes as List<Livro>;
+
+    int totalLivros = ViewBag.TotalLivros;
+    int totalDisponiveis = ViewBag.TotalDisponiveis;
+    int totalReservados = ViewBag.TotalReservados;
+    int totalReservas = ViewBag.TotalReservas;
+
+    int percentualDisponiveis = totalLivros > 0 ? (totalDisponiveis * 100) / totalLivros : 0;
+    int percentualReservados = totalLivros > 0 ? (totalReservados * 100) / totalLivros : 0;
+}
+
+<section class="container mt-5">
+    <div class="text-center mb-5">
+        <h1>Dashboard BibliON</h1>
+        <p class="text-muted">
+            Indicadores gerais do acervo, reservas e recomendações do sistema.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center h-100 dashboard-card">
+                <div class="card-body">
+                    <h5>Total de Livros</h5>
+                    <p class="display-6 fw-bold">@totalLivros</p>
+                    <span>Obras cadastradas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center h-100 dashboard-card">
+                <div class="card-body">
+                    <h5>Disponíveis</h5>
+                    <p class="display-6 fw-bold">@totalDisponiveis</p>
+                    <span>Livros para reserva</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center h-100 dashboard-card">
+                <div class="card-body">
+                    <h5>Reservados</h5>
+                    <p class="display-6 fw-bold">@totalReservados</p>
+                    <span>Livros indisponíveis</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm text-center h-100 dashboard-card">
+                <div class="card-body">
+                    <h5>Reservas Ativas</h5>
+                    <p class="display-6 fw-bold">@totalReservas</p>
+                    <span>Solicitações abertas</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-lg-7">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3>Análise do Acervo</h3>
+                    <p class="text-muted">
+                        Visão geral da disponibilidade dos livros cadastrados no BibliON.
+                    </p>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Livros disponíveis</strong>
+                            <span>@percentualDisponiveis%</span>
+                        </div>
+
+                        <div class="barra-dashboard">
+                            <div class="barra-dashboard-preenchida disponivel"
+                                 style="width: @percentualDisponiveis%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Livros reservados</strong>
+                            <span>@percentualReservados%</span>
+                        </div>
+
+                        <div class="barra-dashboard">
+                            <div class="barra-dashboard-preenchida reservado"
+                                 style="width: @percentualReservados%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analise-box">
+                        <h5>Categoria mais presente</h5>
+                        <p class="mb-0">
+                            A categoria com maior presença no acervo é
+                            <strong>@ViewBag.CategoriaMaisPresente</strong>.
+                            Esse indicador pode auxiliar a administração na tomada de decisão sobre novas aquisições.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3>Recomendações</h3>
+                    <p class="text-muted">
+                        Sugestões geradas com base na categoria mais presente no acervo.
+                    </p>
+
+                    @if (recomendacoes != null && recomendacoes.Any())
+                    {
+                        <div class="lista-recomendacoes">
+                            @foreach (var livro in recomendacoes)
+                            {
+                                <a href="/Livros/Detalhes?titulo=@Uri.EscapeDataString(livro.Titulo)"
+                                       class="recomendacao-item">
+                                    <img src="@livro.ImagemUrl"
+                                         alt="Capa do livro @livro.Titulo" />
+
+                                    <div>
+                                        <strong>@livro.Titulo</strong>
+                                        <span>@livro.Autor</span>
+                                        <small>@livro.Categoria</small>
+                                    </div>
+                                </a>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            Não há livros disponíveis para recomendação no momento.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-5">
+        <div class="card-body p-4">
+            <h3>Interpretação dos dados</h3>
+            <p>
+                O Dashboard do BibliON permite acompanhar a situação do acervo em tempo real,
+                verificando a quantidade de livros cadastrados, disponíveis, reservados e o volume
+                de reservas ativas.
+            </p>
+            <p class="mb-0">
+                A recomendação simples utiliza a categoria mais presente no acervo como critério
+                inicial para sugerir livros disponíveis, representando uma aplicação básica de análise
+                de dados no sistema.
+            </p>
+        </div>
+    </div>
+</section>

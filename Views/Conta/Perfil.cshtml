@@ -1,0 +1,130 @@
+﻿@model BibliON.Web.Modelos.Usuario
+
+@{
+    ViewData["Title"] = "Meu Perfil";
+
+    var totalReservas = ViewBag.TotalReservas;
+    var tipoPerfil = ViewBag.TipoPerfil as string ?? "Usuário comum";
+    var inicial = !string.IsNullOrWhiteSpace(Model.Nome)
+        ? Model.Nome.Substring(0, 1).ToUpper()
+        : "U";
+}
+
+<section class="container mt-5">
+    <div class="text-center mb-5">
+        <h1>Meu Perfil</h1>
+        <p class="text-muted">
+            Acompanhe seus dados de acesso e suas atividades no BibliON.
+        </p>
+    </div>
+
+    @if (TempData["Mensagem"] != null)
+    {
+        <div class="alert alert-info text-center">
+            @TempData["Mensagem"]
+        </div>
+    }
+
+    <div class="card shadow-sm perfil-card mb-5">
+        <div class="card-body p-4 p-md-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-3 text-center">
+                    <div class="perfil-avatar-grande">
+                        @inicial
+                    </div>
+                </div>
+
+                <div class="col-md-9">
+                    <p class="text-muted mb-1">Usuário cadastrado</p>
+                    <h2 class="mb-2">@Model.Nome</h2>
+
+                    <div class="mb-3">
+                        <span class="badge bg-primary">@tipoPerfil</span>
+                        <span class="badge bg-success">Ativo</span>
+                    </div>
+
+                    <p class="mb-0">
+                        Este perfil permite consultar o catálogo, visualizar detalhes das obras,
+                        realizar reservas e acompanhar solicitações no sistema.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 perfil-info-card">
+                <div class="card-body">
+                    <h4>Dados pessoais</h4>
+
+                    <div class="perfil-info-item">
+                        <strong>Nome</strong>
+                        <span>@Model.Nome</span>
+                    </div>
+
+                    <div class="perfil-info-item">
+                        <strong>E-mail</strong>
+                        <span>@Model.Email</span>
+                    </div>
+
+                    <div class="perfil-info-item">
+                        <strong>Matrícula</strong>
+                        <span>@Model.Matricula</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 perfil-info-card">
+                <div class="card-body">
+                    <h4>Resumo de atividades</h4>
+
+                    <div class="perfil-numero">
+                        @totalReservas
+                    </div>
+
+                    <p class="mb-2">
+                        Reservas registradas no sistema.
+                    </p>
+
+                    <span class="badge bg-success">Conta ativa</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100 perfil-info-card">
+                <div class="card-body">
+                    <h4>Ações rápidas</h4>
+
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/Livros/Catalogo" class="btn btn-primary">
+                            Acessar Catálogo
+                        </a>
+
+                        <a href="/Reservas/MinhasReservas" class="btn btn-outline-primary">
+                            Minhas Reservas
+                        </a>
+
+                        <a href="/Conta/Sair" class="btn btn-outline-secondary">
+                            Sair da Conta
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-5">
+        <div class="card-body p-4">
+            <h3>Sobre seu acesso</h3>
+            <p class="mb-0">
+                O BibliON utiliza uma sessão temporária para simular o acesso do usuário ao sistema.
+                As informações exibidas nesta tela representam os dados utilizados durante a navegação,
+                permitindo demonstrar o fluxo de login, cadastro, perfil e reservas dentro do projeto.
+            </p>
+        </div>
+    </div>
+</section>

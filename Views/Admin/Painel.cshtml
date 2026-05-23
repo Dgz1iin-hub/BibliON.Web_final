@@ -1,0 +1,225 @@
+﻿@model List<BibliON.Web.Modelos.Livro>
+
+@{
+    ViewData["Title"] = "Painel Administrativo";
+
+    int totalLivros = Model != null ? Model.Count : 0;
+    int totalDisponiveis = Model != null ? Model.Count(l => l.Disponivel) : 0;
+    int totalReservados = Model != null ? Model.Count(l => !l.Disponivel) : 0;
+}
+
+<section class="container mt-5">
+    <div class="text-center mb-5">
+        <h1>Painel Administrativo</h1>
+        <p class="text-muted">
+            Área destinada à gestão do acervo digital do BibliON.
+        </p>
+    </div>
+
+    @if (TempData["Mensagem"] != null)
+    {
+        <div class="alert alert-info text-center">
+            @TempData["Mensagem"]
+        </div>
+    }
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center h-100 admin-resumo-card">
+                <div class="card-body">
+                    <h5>Total no Acervo</h5>
+                    <p class="display-6 fw-bold">@totalLivros</p>
+                    <span>Livros cadastrados</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center h-100 admin-resumo-card">
+                <div class="card-body">
+                    <h5>Disponíveis</h5>
+                    <p class="display-6 fw-bold">@totalDisponiveis</p>
+                    <span>Obras disponíveis</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm text-center h-100 admin-resumo-card">
+                <div class="card-body">
+                    <h5>Reservados</h5>
+                    <p class="display-6 fw-bold">@totalReservados</p>
+                    <span>Obras em reserva</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-5 admin-form-card">
+        <div class="card-body p-4">
+            <h3>Cadastrar novo livro</h3>
+            <p class="text-muted">
+                Preencha os dados abaixo para adicionar uma nova obra ao acervo.
+            </p>
+
+            <form method="post" action="/Admin/CadastrarLivro">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="titulo" class="form-label">Título</label>
+                        <input type="text"
+                               class="form-control"
+                               id="titulo"
+                               name="titulo"
+                               placeholder="Ex: Fundamentos de Programação"
+                               required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="autor" class="form-label">Autor</label>
+                        <input type="text"
+                               class="form-control"
+                               id="autor"
+                               name="autor"
+                               placeholder="Ex: Autor do Livro"
+                               required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="categoria" class="form-label">Categoria</label>
+                        <input type="text"
+                               class="form-control"
+                               id="categoria"
+                               name="categoria"
+                               placeholder="Ex: Tecnologia"
+                               required />
+                    </div>
+
+                    <div class="col-md-8">
+                        <label for="imagemUrl" class="form-label">Caminho da capa</label>
+                        <input type="text"
+                               class="form-control"
+                               id="imagemUrl"
+                               name="imagemUrl"
+                               placeholder="/img/capas/livro-padrao.png" />
+                        <small class="text-muted">
+                            Caso não seja informado, o sistema poderá utilizar uma imagem padrão.
+                        </small>
+                    </div>
+
+                    <div class="col-md-4 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Cadastrar Livro
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-5">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                    <h3 class="mb-1">Acervo Cadastrado</h3>
+                    <p class="text-muted mb-0">
+                        Lista de obras registradas no sistema.
+                    </p>
+                </div>
+
+                <a href="/Livros/Catalogo" class="btn btn-outline-primary">
+                    Ver Catálogo
+                </a>
+            </div>
+            @if (Model == null || !Model.Any())
+            {
+                <div class="card shadow-sm admin-vazio-card mb-5">
+                    <div class="card-body p-4">
+                        <h3>Seu acervo ainda está vazio</h3>
+                        <p class="text-muted">
+                            O Painel Administrativo está pronto para receber os primeiros livros do BibliON.
+                            Utilize o formulário acima para iniciar o cadastro do acervo digital.
+                        </p>
+
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-4">
+                                <div class="admin-vazio-item">
+                                    <strong>1. Informe o título</strong>
+                                    <span>Cadastre o nome da obra que fará parte do catálogo.</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="admin-vazio-item">
+                                    <strong>2. Preencha autor e categoria</strong>
+                                    <span>Organize o acervo para facilitar busca e filtragem.</span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="admin-vazio-item">
+                                    <strong>3. Defina uma capa</strong>
+                                    <span>Use uma capa personalizada ou a imagem padrão do sistema.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="alert alert-warning text-center">
+                    Nenhum livro cadastrado no momento.
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle admin-tabela">
+                        <thead>
+                            <tr>
+                                <th>Capa</th>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>Categoria</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var livro in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="@livro.ImagemUrl"
+                                             alt="Capa do livro @livro.Titulo"
+                                             class="admin-capa-livro" />
+                                    </td>
+
+                                    <td>
+                                        <strong>@livro.Titulo</strong>
+                                    </td>
+
+                                    <td>@livro.Autor</td>
+
+                                    <td>@livro.Categoria</td>
+
+                                    <td>
+                                        @if (livro.Disponivel)
+                                        {
+                                            <span class="badge bg-success">Disponível</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Reservado</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</section>

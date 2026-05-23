@@ -1,0 +1,156 @@
+﻿@model List<BibliON.Web.Modelos.Reserva>
+
+@{
+    ViewData["Title"] = "Minhas Reservas";
+}
+
+<section class="container mt-5">
+    <div class="text-center mb-5">
+        <h1>Minhas Reservas</h1>
+        <p class="text-muted">
+            Acompanhe os livros reservados e gerencie suas solicitações no BibliON.
+        </p>
+    </div>
+
+    @if (TempData["Mensagem"] != null)
+    {
+        <div class="alert alert-info text-center">
+            @TempData["Mensagem"]
+        </div>
+    }
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="card shadow-sm reserva-vazia-card mb-5">
+            <div class="card-body text-center p-5">
+                <div class="reserva-vazia-selo">
+                    Acervo disponível
+                </div>
+
+                <h3>Nenhuma reserva ativa no momento</h3>
+
+                <p class="text-muted reserva-vazia-texto">
+                    Você ainda não possui livros reservados. Acesse o catálogo para consultar as obras disponíveis
+                    e iniciar uma nova reserva no BibliON.
+                </p>
+
+                <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+                    <a href="/Livros/Catalogo" class="btn btn-primary">
+                        Explorar Catálogo
+                    </a>
+
+                    <a href="/Dashboard" class="btn btn-outline-primary">
+                        Ver Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card shadow-sm reserva-apoio-card h-100">
+                    <div class="card-body text-center">
+                        <h4>Consultar Acervo</h4>
+                        <p>
+                            Pesquise livros por título, autor ou categoria e encontre obras disponíveis.
+                        </p>
+                        <a href="/Livros/Catalogo" class="btn btn-outline-primary">
+                            Ir ao Catálogo
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm reserva-apoio-card h-100">
+                    <div class="card-body text-center">
+                        <h4>Ver Recomendações</h4>
+                        <p>
+                            Acesse o dashboard para visualizar indicadores e sugestões de leitura.
+                        </p>
+                        <a href="/Dashboard" class="btn btn-outline-primary">
+                            Abrir Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm reserva-apoio-card h-100">
+                    <div class="card-body text-center">
+                        <h4>Gerenciar Perfil</h4>
+                        <p>
+                            Consulte suas informações de acesso e acompanhe sua área de usuário.
+                        </p>
+                        <a href="/Conta/Perfil" class="btn btn-outline-primary">
+                            Meu Perfil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var reserva in Model)
+            {
+                <div class="col-lg-6">
+                    <div class="card shadow-sm h-100 reserva-card">
+                        <div class="row g-0 h-100">
+                            <div class="col-md-4">
+                                <img src="@reserva.Livro.ImagemUrl"
+                                     alt="Capa do livro @reserva.Livro.Titulo"
+                                     class="reserva-capa-img" />
+                            </div>
+
+                            <div class="col-md-8">
+                                <div class="card-body d-flex flex-column h-100">
+                                    <div class="mb-3">
+                                        <span class="badge bg-success">
+                                            Reserva Ativa
+                                        </span>
+                                    </div>
+
+                                    <h4 class="card-title">@reserva.Livro.Titulo</h4>
+
+                                    <p class="card-text mb-2">
+                                        <strong>Autor:</strong> @reserva.Livro.Autor <br />
+                                        <strong>Categoria:</strong> @reserva.Livro.Categoria <br />
+                                        <strong>Usuário:</strong> @reserva.Usuario.Nome
+                                    </p>
+
+                                    <p class="text-muted mb-4">
+                                        Reservado em @reserva.DataReserva.ToString("dd/MM/yyyy HH:mm")
+                                    </p>
+
+                                    <div class="mt-auto d-flex gap-2 flex-wrap">
+                                        <a href="/Livros/Detalhes?titulo=@Uri.EscapeDataString(reserva.Livro.Titulo)"
+                                               class="btn btn-outline-primary">
+                                            Ver Detalhes
+                                        </a>
+
+                                        <a href="/Reservas/Cancelar?titulo=@Uri.EscapeDataString(reserva.Livro.Titulo)"
+                                               class="btn btn-primary">
+                                            Cancelar/Devolver
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="card shadow-sm mt-5 mb-5">
+            <div class="card-body p-4">
+                <h3>Resumo das reservas</h3>
+                <p class="mb-0">
+                    As reservas exibidas nesta tela representam os livros atualmente separados para o usuário.
+                    Ao cancelar ou devolver uma reserva, o livro volta automaticamente a ficar disponível no catálogo.
+                </p>
+            </div>
+        </div>
+    }
+</section>

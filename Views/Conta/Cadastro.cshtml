@@ -1,0 +1,96 @@
+﻿@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<section class="container mt-5">
+    <div class="row justify-content-center align-items-center login-area">
+        <div class="col-lg-5">
+            <div class="card shadow-sm login-card">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h1>Criar Conta</h1>
+                        <p class="text-muted">
+                            Cadastre-se para acessar os recursos do BibliON.
+                        </p>
+                    </div>
+
+                    @if (TempData["Mensagem"] != null)
+                    {
+                        <div class="alert alert-info text-center">
+                            @TempData["Mensagem"]
+                        </div>
+                    }
+
+                    <form method="post" action="/Conta/Cadastro">
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome completo</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="nome"
+                                   name="nome"
+                                   placeholder="Digite seu nome"
+                                   required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-mail</label>
+                            <input type="email"
+                                   class="form-control"
+                                   id="email"
+                                   name="email"
+                                   placeholder="seuemail@exemplo.com"
+                                   required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="senha" class="form-label">Senha</label>
+                            <input type="password"
+                                   class="form-control"
+                                   id="senha"
+                                   name="senha"
+                                   placeholder="Crie uma senha"
+                                   required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            Criar Conta
+                        </button>
+
+                        <div class="text-center">
+                            <span class="text-muted">Já possui conta?</span>
+                            <a href="/Conta/Login" class="link-biblion">
+                                Entrar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 d-none d-lg-block">
+            <div class="login-destaque">
+                <h2>Comece no BibliON</h2>
+                <p>
+                    Crie sua conta para navegar pelo acervo, consultar detalhes das obras e realizar reservas.
+                </p>
+
+                <div class="login-beneficios">
+                    <div>
+                        <strong>Perfil do usuário</strong>
+                        <span>Acompanhe seus dados e atividades no sistema.</span>
+                    </div>
+
+                    <div>
+                        <strong>Histórico de reservas</strong>
+                        <span>Visualize livros reservados e status de disponibilidade.</span>
+                    </div>
+
+                    <div>
+                        <strong>Experiência acessível</strong>
+                        <span>Use recursos de leitura e contraste em todas as páginas.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

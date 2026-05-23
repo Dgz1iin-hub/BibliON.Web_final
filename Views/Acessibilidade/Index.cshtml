@@ -1,0 +1,292 @@
+﻿@{
+    ViewData["Title"] = "Central de Acessibilidade";
+}
+
+<section class="acessibilidade-hero">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="acessibilidade-tag">BibliON Acessível</span>
+
+                <h1>Central de Acessibilidade</h1>
+
+                <p>
+                    Recursos de leitura, contraste e comunicação inclusiva para tornar a navegação
+                    no BibliON mais clara, confortável e acessível.
+                </p>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="acessibilidade-resumo-box">
+                    <strong>A+</strong>
+                    <span>ajustes de leitura e apoio à navegação</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container mt-5">
+    <div class="text-center mb-5">
+        <h2>Recursos de leitura</h2>
+        <p class="text-muted">
+            Ajustes simples para melhorar a experiência visual durante o uso do sistema.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm recurso-acessibilidade-card">
+                <div class="card-body text-center">
+                    <div class="icone-recurso">A+</div>
+                    <h4>Aumentar fonte</h4>
+                    <p>
+                        Amplia o tamanho dos textos para facilitar a leitura em diferentes telas.
+                    </p>
+                    <button type="button" class="btn btn-primary" onclick="aumentarFonte()">
+                        Aumentar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm recurso-acessibilidade-card">
+                <div class="card-body text-center">
+                    <div class="icone-recurso">A-</div>
+                    <h4>Reduzir fonte</h4>
+                    <p>
+                        Reduz o tamanho dos textos, mantendo o controle visual para o usuário.
+                    </p>
+                    <button type="button" class="btn btn-primary" onclick="reduzirFonte()">
+                        Reduzir
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm recurso-acessibilidade-card">
+                <div class="card-body text-center">
+                    <div class="icone-recurso">CT</div>
+                    <h4>Alto contraste</h4>
+                    <p>
+                        Altera a visualização para aumentar o contraste entre textos, fundos e botões.
+                    </p>
+                    <button type="button" class="btn btn-primary" onclick="alternarContraste()">
+                        Ativar/Desativar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm acessibilidade-card-destaque">
+                <div class="card-body p-4">
+                    <h3>Apoio à LIBRAS e comunicação inclusiva</h3>
+                    <p class="text-muted">
+                        O BibliON considera princípios básicos de acessibilidade comunicacional,
+                        utilizando linguagem simples e organização visual clara.
+                    </p>
+
+                    <div class="libras-box">
+                        <h5>Fluxos preparados para comunicação acessível</h5>
+
+                        <p>
+                            Como proposta de evolução, os principais caminhos do sistema podem ser
+                            adaptados para orientações em LIBRAS, priorizando as ações mais utilizadas
+                            pelos usuários no BibliON.
+                        </p>
+
+                        <div class="fluxo-acessivel-lista">
+                            <div>
+                                <strong>1. Consultar o acervo</strong>
+                                <span>Acessar o catálogo e visualizar os livros disponíveis.</span>
+                            </div>
+
+                            <div>
+                                <strong>2. Pesquisar uma obra</strong>
+                                <span>Buscar por título, autor ou categoria.</span>
+                            </div>
+
+                            <div>
+                                <strong>3. Ver detalhes do livro</strong>
+                                <span>Consultar capa, descrição, autor, categoria e disponibilidade.</span>
+                            </div>
+
+                            <div>
+                                <strong>4. Realizar uma reserva</strong>
+                                <span>Selecionar uma obra disponível e registrar a solicitação.</span>
+                            </div>
+
+                            <div>
+                                <strong>5. Cancelar ou devolver</strong>
+                                <span>Encerrar a reserva e liberar o livro novamente no catálogo.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5>Aplicação relacionada à LIBRAS</h5>
+                        <p class="mb-0">
+                            A proposta não depende de vídeos nesta etapa. O sistema organiza termos e fluxos
+                            essenciais em linguagem simples, permitindo futura adaptação para sinalização em LIBRAS
+                            ou materiais de apoio acessíveis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body p-4">
+                    <h3>Glossário acessível</h3>
+                    <p class="text-muted">
+                        Termos principais do BibliON explicados em linguagem simples.
+                    </p>
+
+                    <div class="accordion glossario-biblion" id="glossarioAcessivel">
+                        <div class="vlibras-info-box mt-4">
+                            <h5>Recurso de apoio com VLibras</h5>
+
+                            <p>
+                                O BibliON pode ser integrado ao VLibras, ferramenta digital que auxilia na tradução
+                                de conteúdos em português para LIBRAS por meio de um avatar virtual.
+                            </p>
+
+                            <p class="mb-0">
+                                Esse recurso funciona como apoio à acessibilidade comunicacional, permitindo que textos
+                                importantes do sistema, como orientações, termos do glossário e fluxos de uso, sejam
+                                interpretados de forma mais inclusiva.
+                            </p>
+                        </div>
+                        <div class="divisor-acessibilidade"></div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tituloCatalogo">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#catalogo">
+                                    Catálogo
+                                </button>
+                            </h2>
+                            <div id="catalogo" class="accordion-collapse collapse show" data-bs-parent="#glossarioAcessivel">
+                                <div class="accordion-body">
+                                    Área onde o usuário encontra os livros disponíveis para consulta e reserva.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tituloReserva">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#reserva">
+                                    Reserva
+                                </button>
+                            </h2>
+                            <div id="reserva" class="accordion-collapse collapse" data-bs-parent="#glossarioAcessivel">
+                                <div class="accordion-body">
+                                    Solicitação feita pelo usuário para separar um livro disponível no sistema.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tituloDevolucao">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#devolucao">
+                                    Devolução
+                                </button>
+                            </h2>
+                            <div id="devolucao" class="accordion-collapse collapse" data-bs-parent="#glossarioAcessivel">
+                                <div class="accordion-body">
+                                    Ação de cancelar uma reserva e tornar o livro disponível novamente no acervo.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tituloDashboard">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard">
+                                    Dashboard
+                                </button>
+                            </h2>
+                            <div id="dashboard" class="accordion-collapse collapse" data-bs-parent="#glossarioAcessivel">
+                                <div class="accordion-body">
+                                    Tela com indicadores gerais, como total de livros, reservas e categorias mais presentes.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="tituloAdmin">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#admin">
+                                    Painel Administrativo
+                                </button>
+                            </h2>
+                            <div id="admin" class="accordion-collapse collapse" data-bs-parent="#glossarioAcessivel">
+                                <div class="accordion-body">
+                                    Área usada para cadastrar livros e acompanhar a situação do acervo.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-5 acessibilidade-recursos-card">
+        <div class="card-body p-4">
+            <div class="mb-4">
+                <h3>Recursos aplicados ao sistema</h3>
+                <p class="text-muted mb-0">
+                    A acessibilidade no BibliON é aplicada em diferentes pontos da interface.
+                </p>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="item-acessibilidade">
+                        <strong>Textos objetivos</strong>
+                        <span>Botões e mensagens usam linguagem simples.</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="item-acessibilidade">
+                        <strong>Layout responsivo</strong>
+                        <span>As telas se adaptam a computadores e celulares.</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="item-acessibilidade">
+                        <strong>Contraste visual</strong>
+                        <span>As cores favorecem leitura e identificação de áreas.</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="item-acessibilidade">
+                        <strong>Formulários identificados</strong>
+                        <span>Campos possuem rótulos claros para preenchimento.</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="item-acessibilidade">
+                        <strong>Navegação simples</strong>
+                        <span>Menu organizado por áreas principais do sistema.</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="item-acessibilidade">
+                        <strong>Apoio visual</strong>
+                        <span>Cards, badges, capas e status auxiliam a compreensão.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

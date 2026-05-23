@@ -1,0 +1,86 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="container mt-5">
+    <div class="row justify-content-center align-items-center login-area">
+        <div class="col-lg-5">
+            <div class="card shadow-sm login-card">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h1>Entrar no BibliON</h1>
+                        <p class="text-muted">
+                            Acesse sua conta para reservar livros e acompanhar suas solicitações.
+                        </p>
+                    </div>
+
+                    @if (TempData["Mensagem"] != null)
+                    {
+                        <div class="alert alert-info text-center">
+                            @TempData["Mensagem"]
+                        </div>
+                    }
+
+                    <form method="post" action="/Conta/Login">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-mail</label>
+                            <input type="email"
+                                   class="form-control"
+                                   id="email"
+                                   name="email"
+                                   placeholder="seuemail@exemplo.com"
+                                   required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="senha" class="form-label">Senha</label>
+                            <input type="password"
+                                   class="form-control"
+                                   id="senha"
+                                   name="senha"
+                                   placeholder="Digite sua senha"
+                                   required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            Entrar
+                        </button>
+
+                        <div class="text-center">
+                            <span class="text-muted">Ainda não possui conta?</span>
+                            <a href="/Conta/Cadastro" class="link-biblion">
+                                Criar cadastro
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5 d-none d-lg-block">
+            <div class="login-destaque">
+                <h2>BibliON</h2>
+                <p>
+                    Sistema web para consulta, reserva e gerenciamento de livros em uma biblioteca digital.
+                </p>
+
+                <div class="login-beneficios">
+                    <div>
+                        <strong>Catálogo digital</strong>
+                        <span>Consulte livros por título, autor e categoria.</span>
+                    </div>
+
+                    <div>
+                        <strong>Reservas online</strong>
+                        <span>Acompanhe suas solicitações diretamente pelo sistema.</span>
+                    </div>
+
+                    <div>
+                        <strong>Acessibilidade</strong>
+                        <span>Recursos de fonte, contraste e navegação acessível.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

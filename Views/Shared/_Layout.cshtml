@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BibliON</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BibliON.Web.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-biblion fixed-top">
+            <div class="container">
+                <a class="navbar-brand logo-biblion" href="/">
+                    <span class="logo-icone">●</span>
+                    <span class="logo-texto">Bibli<span>ON</span></span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuBibliON"
+                        aria-controls="menuBibliON" aria-expanded="false" aria-label="Abrir menu de navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuBibliON">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Início</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Livros/Catalogo">Catálogo</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Reservas/MinhasReservas">Minhas Reservas</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Dashboard">Dashboard</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Admin/Painel">Admin</a>
+                        </li>
+
+                       
+
+                        @{
+                            var nomeUsuario = Context.Session.GetString("UsuarioNome");
+                            var usuarioLogado = !string.IsNullOrWhiteSpace(nomeUsuario);
+                            var inicialUsuario = usuarioLogado ? nomeUsuario.Substring(0, 1).ToUpper() : "";
+                        }
+
+                        @if (usuarioLogado)
+                        {
+                            <li class="nav-item ms-lg-3">
+                                <a class="profile-menu" href="/Conta/Perfil" title="Meu Perfil" aria-label="Meu Perfil">
+                                    @inicialUsuario
+                                </a>
+                            </li>
+
+                            <li class="nav-item ms-lg-2">
+                                <a class="btn-sair-menu" href="/Conta/Sair">
+                                    Sair
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item ms-lg-3">
+                                <a class="btn-login-menu" href="/Conta/Login">
+                                    Entrar
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-biblion mt-5 py-4">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2026 - BibliON</p>
+            <small>Sistema web integrado para gestão de biblioteca digital.</small>
+        </div>
+    </footer>
+    <a href="/Acessibilidade"
+           class="botao-acessibilidade-flutuante"
+           title="Central de Acessibilidade"
+           aria-label="Central de Acessibilidade">
+        A+
+    </a>
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
